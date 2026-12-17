@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SquareOne Chess — Learn & Play</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <!-- chess.js for full legal move validation & FEN/PGN support -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">♟ <span>SquareOne</span> Chess</div>
+    <nav>
+      <button class="active" data-view="play">Play & Board</button>
+      <button data-view="learn">Learn</button>
+      <button data-view="openings">Openings</button>
+      <button data-view="puzzles">Puzzles</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- PLAY & BOARD VIEW -->
+    <section id="view-play" class="view active">
+      <div class="grid-2">
+        <div>
+          <div id="board" class="board-wrap"></div>
+          <div class="controls">
+            <button id="btn-undo" class="btn">Undo</button>
+            <button id="btn-flip" class="btn">Flip</button>
+            <button id="btn-reset" class="btn">Reset</button>
+            <button id="btn-mute" class="btn">Sound: On</button>
+          </div>
+          <p id="board-status" class="status-msg">White to move</p>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3>Move History</h3>
+            <div id="move-log" class="move-log">No moves yet. Click a piece to play!</div>
+            <div class="stats-row">
+              <div class="stat-pill">Puzzles Solved: <strong id="stat-solved">0</strong></div>
+              <div class="stat-pill">Streak: <strong id="stat-streak">0</strong> days</div>
+            </div>
+            <div class="controls">
+              <button id="btn-export" class="btn">Export Progress</button>
+              <label class="btn" style="display:inline-flex;align-items:center;">
+                Import Progress
+                <input id="input-import" type="file" accept=".json" style="display:none;" />
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Lichess Opening Explorer</h3>
+            <p class="muted">Query real-world opening stats for the current board position.</p>
+            <div class="controls">
+              <button id="btn-explorer" class="btn btn-primary">Check Position</button>
+            </div>
+            <p id="explorer-out" class="status-msg muted"></p>
+          </div>
+
+          <div class="card">
+            <h3>Chess.com Game Importer</h3>
+            <p class="muted">Look up a player's latest monthly archive via Chess.com PubAPI.</p>
+            <div class="controls">
+              <input id="chesscom-user" type="text" placeholder="Chess.com username" />
+              <button id="btn-import-chesscom" class="btn btn-primary">Fetch Archives</button>
+            </div>
+            <p id="chesscom-out" class="status-msg muted"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARN VIEW -->
+    <section id="view-learn" class="view">
+      <div class="card">
+        <h2>Interactive Chess Lessons</h2>
+        <p class="muted">Data loaded directly from <code>./data/lessons.json</code> — easy to expand on GitHub Pages.</p>
+      </div>
+      <div id="lessons-list" class="item-list"></div>
+    </section>
+
+    <!-- OPENINGS VIEW -->
+    <section id="view-openings" class="view">
+      <div class="card">
+        <h2>Openings Explorer</h2>
+        <p class="muted">Click <strong>Try on Board</strong> to load any opening directly into the Play & Board view.</p>
+      </div>
+      <div id="openings-list" class="item-list"></div>
+    </section>
+
+    <!-- PUZZLES VIEW -->
+    <section id="view-puzzles" class="view">
+      <div class="card">
+        <h2 id="puzzle-title">Tactical Puzzles</h2>
+        <p id="puzzle-feedback" class="muted">Load a puzzle onto the board or pull today's daily puzzle from Lichess.</p>
+        <div class="controls">
+          <button id="btn-next-puzzle" class="btn btn-primary">Load Next Puzzle</button>
+          <button id="btn-puzzle-hint" class="btn">Show Hint</button>
+          <button id="btn-mark-solved" class="btn">Mark Solved</button>
+          <button id="btn-daily-puzzle" class="btn">Lichess Daily Puzzle</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./js/sound.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/board.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
